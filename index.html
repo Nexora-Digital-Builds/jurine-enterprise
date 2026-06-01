@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Jurine Enterprise — Quality Plumbing, Water Solutions & Interior Finishing Excellence. Lagos, Nigeria.">
+<title>Jurine Enterprise | Plumbing · Water · Interior Décor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ══════════════════════════════════════════════
+   TOKENS & RESET
+══════════════════════════════════════════════ */
+:root {
+  --c-navy:       #08111F;
+  --c-navy-2:     #0D1E35;
+  --c-navy-3:     #142845;
+  --c-gold:       #BF9840;
+  --c-gold-2:     #D4AE5A;
+  --c-gold-3:     #E8C97A;
+  --c-gold-pale:  #F5EDD6;
+  --c-gold-mist:  #FBF6EC;
+  --c-silver:     #7A8BA6;
+  --c-silver-2:   #A8B6CB;
+  --c-silver-3:   #CDD5E2;
+  --c-white:      #FFFFFF;
+  --c-off:        #F7F6F2;
+  --c-text:       #0D1E35;
+  --c-muted:      #6B7A94;
+
+  --pad-section: clamp(70px, 8vw, 120px);
+  --pad-x: clamp(20px, 5vw, 80px);
+  --max-w: 1340px;
+
+  --f-display: 'Cormorant Garamond', Georgia, serif;
+  --f-body:    'Inter', system-ui, sans-serif;
+
+  --ease: cubic-bezier(.25,.46,.45,.94);
+  --t: .38s var(--ease);
+  --t-slow: .65s var(--ease);
+
+  --shadow-sm: 0 2px 12px rgba(8,17,31,.08);
+  --shadow-md: 0 8px 32px rgba(8,17,31,.12);
+  --shadow-lg: 0 20px 60px rgba(8,17,31,.16);
+  --shadow-xl: 0 32px 80px rgba(8,17,31,.22);
+  --shadow-gold: 0 12px 40px rgba(191,152,64,.35);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--f-body); color: var(--c-text); background: var(--c-white); overflow-x: hidden; -webkit-font-smoothing: antialiased; cursor: none; }
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { font-family: var(--f-body); cursor: none; }
+@media (hover:none) { body { cursor: auto; } }
+
+/* ══ CURSOR ══ */
+#c-dot, #c-ring {
+  position: fixed; top: 0; left: 0;
+  border-radius: 50%; pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  will-change: left, top;
+}
+#c-dot  { width: 7px; height: 7px; background: var(--c-gold); }
+#c-ring { width: 34px; height: 34px; border: 1.5px solid rgba(191,152,64,.55); transition: width .2s, height .2s, background .2s, border-color .2s; }
+#c-ring.big { width: 52px; height: 52px; background: rgba(191,152,64,.05); border-color: var(--c-gold); }
+@media (hover:none) { #c-dot, #c-ring { display: none; } }
+
+/* ══ HELPERS ══ */
+.wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-x); }
+.sec  { padding: var(--pad-section) 0; }
+.tag  { display: inline-flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--c-gold-2); }
+.tag::before { content: ''; display: block; width: 20px; height: 1.5px; background: var(--c-gold); flex-shrink: 0; }
+.h2  { font-family: var(--f-display); font-size: clamp(1.9rem, 3.2vw, 2.9rem); font-weight: 600; line-height: 1.12; color: var(--c-navy); margin-top: .5rem; }
+.h2.light { color: var(--c-white); }
+.lead { font-size: .975rem; line-height: 1.8; color: var(--c-muted); margin-top: 1rem; }
+.lead.light { color: var(--c-silver-2); }
+.rule  { width: 48px; height: 2px; background: linear-gradient(90deg, var(--c-gold), var(--c-gold-3)); margin: 1.4rem 0; }
+.rule.center { margin-inline: auto; }
+.center-block { text-align: center; }
+.center-block .lead { max-width: 560px; margin-inline: auto; }
+.btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 13px 30px; font-size: 12px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  border: none; position: relative; overflow: hidden;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), background .3s;
+  cursor: none;
+}
+.btn::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.28) 50%, transparent 65%);
+  transform: translateX(-120%); transition: transform .55s ease;
+}
+.btn:hover::after { transform: translateX(120%); }
+.btn-gold { background: var(--c-gold); color: var(--c-navy); }
+.btn-gold:hover { background: var(--c-gold-2); transform: translateY(-2px); box-shadow: var(--shadow-gold); }
+.btn-ghost { background: transparent; color: var(--c-white); border: 1.5px solid rgba(255,255,255,.5); }
+.btn-ghost:hover { background: rgba(255,255,255,.08); border-color: var(--c-white); transform: translateY(-2px); }
+.btn-navy { background: var(--c-navy); color: var(--c-white); }
+.btn-navy:hover { background: var(--c-navy-3); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+/* reveal */
+.r { opacity: 0; transform: translateY(24px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
+.r.on { opacity: 1; transform: none; }
+.rd1 { transition-delay: .1s; } .rd2 { transition-delay: .2s; }
+.rd3 { transition-delay: .3s; } .rd4 { transition-delay: .4s; }
+
+/* ══ ANNOUNCEMENT BAR ══ */
+.a-bar {
+  position: relative; z-index: 1010;
+  background: var(--c-navy); padding: 10px 0;
+  text-align: center; overflow: hidden;
+}
+.a-bar::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(191,152,64,.08) 50%, transparent);
+  animation: barShimmer 4s ease infinite;
+}
+@keyframes barShimmer { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+.a-bar p { font-size: 11.5px; font-weight: 500; letter-spacing: .08em; color: var(--c-silver-2); position: relative; }
+.a-bar strong { color: var(--c-gold-3); font-weight: 600; }
+.a-bar a.a-link { color: var(--c-gold-2); font-weight: 600; text-decoration: underline; margin-left: 10px; cursor: none; }
+
+/* ══ NAVBAR ══ */
+#nav {
+  position: fixed; top: 37px; left: 0; right: 0; z-index: 1000;
+  transition: top var(--t), background var(--t), box-shadow var(--t), padding var(--t);
+}
+#nav.stuck {
+  top: 0;
+  background: rgba(8,17,31,.94);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 1px 0 rgba(191,152,64,.15), 0 8px 32px rgba(0,0,0,.3);
+}
+.nav-inner {
+  max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-x);
+  display: flex; align-items: center; justify-content: space-between;
+  height: 76px;
+}
+.nav-brand {
+  display: flex; flex-direction: column; line-height: 1;
+}
+.nav-brand-name {
+  font-family: var(--f-display); font-size: 1.55rem; font-weight: 700;
+  color: var(--c-white); letter-spacing: .04em;
+}
+.nav-brand-sub {
+  font-size: 8.5px; font-weight: 600; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--c-gold-2); margin-top: 3px;
+}
+.nav-links { display: flex; align-items: center; gap: 2.2rem; }
+.nav-links a {
+  font-size: 12px; font-weight: 500; letter-spacing: .1em;
+  text-transform: uppercase; color: rgba(255,255,255,.75);
+  transition: color .25s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0; width: 0;
+  height: 1px; background: var(--c-gold); transition: width .3s;
+}
+.nav-links a:hover { color: var(--c-white); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta { margin-left: .4rem; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: none; }
+.hamburger span { display: block; width: 24px; height: 1.5px; background: var(--c-white); transition: var(--t); }
+
+/* ══ HERO ══ */
+#hero {
+  position: relative; min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+/* Left panel – text */
+.hero-left {
+  position: relative; z-index: 3;
+  background: var(--c-navy);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 140px var(--pad-x) 100px calc(50vw - var(--max-w)/2 + var(--pad-x));
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%);
+  min-height: 100vh;
+}
+.hero-right {
+  position: relative;
+  overflow: hidden;
+}
+.hero-right img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover;
+  animation: heroKen 18s ease-in-out infinite alternate;
+}
+.hero-right::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to right, var(--c-navy) 0%, transparent 30%);
+  z-index: 1;
+}
+@keyframes heroKen { from{transform:scale(1.02)} to{transform:scale(1.1)} }
+#hero-canvas {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-bottom: 1.8rem;
+  animation: fadeUp .7s ease both;
+}
+.hero-eyebrow-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--c-gold); animation: pulse 2.2s ease infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.8)} }
+.hero-eyebrow span { font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--c-gold-3); }
+.hero-h1 {
+  font-family: var(--f-display);
+  font-size: clamp(2.8rem, 4.5vw, 5rem);
+  font-weight: 700; line-height: 1.04;
+  color: var(--c-white); max-width: 580px;
+  animation: fadeUp .85s .12s ease both;
+}
+.hero-h1 em { font-style: italic; color: var(--c-gold-3); }
+.hero-sub {
+  font-size: 1.025rem; font-weight: 300; line-height: 1.85;
+  color: rgba(200,212,230,.85); max-width: 500px;
+  margin: 1.5rem 0 2.4rem;
+  animation: fadeUp .9s .24s ease both;
+}
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp .9s .36s ease both; }
+.hero-divider { width: 1px; height: 40px; background: linear-gradient(to bottom, transparent, rgba(191,152,64,.4), transparent); margin: 0 4px; }
+.hero-stats {
+  display: flex; gap: 0; margin-top: 3.5rem; padding-top: 2.5rem;
+  border-top: 1px solid rgba(191,152,64,.18);
+  animation: fadeUp .9s .48s ease both;
+}
+.hero-stat { flex: 1; padding-right: 2rem; }
+.hero-stat:not(:last-child) { border-right: 1px solid rgba(255,255,255,.07); margin-right: 2rem; }
+.hero-stat-n {
+  font-family: var(--f-display); font-size: 2.4rem; font-weight: 700;
+  color: var(--c-gold-3); line-height: 1;
+}
+.hero-stat-l { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--c-silver); margin-top: 5px; }
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; left: calc(50vw - var(--max-w)/2 + var(--pad-x));
+  display: flex; align-items: center; gap: 14px; z-index: 4;
+  animation: fadeIn 2s 1.2s ease both;
+}
+.hero-scroll span { font-size: 9.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--c-silver); }
+.scroll-bar { width: 40px; height: 1px; background: linear-gradient(to right, var(--c-gold), transparent); }
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:none} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+/* ══ MARQUEE ══ */
+.marquee-wrap {
+  background: var(--c-gold); overflow: hidden;
+  padding: 13px 0; position: relative;
+}
+.marquee-wrap::before, .marquee-wrap::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 100px; z-index: 2;
+}
+.marquee-wrap::before { left: 0; background: linear-gradient(90deg, var(--c-gold), transparent); }
+.marquee-wrap::after  { right: 0; background: linear-gradient(-90deg, var(--c-gold), transparent); }
+.marquee-track { display: flex; gap: 0; width: max-content; animation: marquee 30s linear infinite; }
+.marquee-item {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 0 28px; font-size: 11px; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--c-navy);
+  white-space: nowrap;
+}
+.marquee-item::after { content: '◆'; font-size: 7px; opacity: .5; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ══ ABOUT ══ */
+#about { background: var(--c-off); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.about-media { position: relative; }
+.about-main-img { width: 100%; aspect-ratio: 5/6; object-fit: cover; }
+.about-accent-img {
+  position: absolute; width: 52%; aspect-ratio: 1; object-fit: cover;
+  bottom: -2.2rem; right: -2.2rem;
+  border: 5px solid var(--c-off);
+  box-shadow: var(--shadow-lg);
+}
+.about-badge {
+  position: absolute; top: 2rem; left: -1.8rem;
+  background: var(--c-navy); padding: 1.4rem 1.8rem;
+  box-shadow: var(--shadow-xl);
+}
+.about-badge-n {
+  font-family: var(--f-display); font-size: 2.8rem; font-weight: 700;
+  color: var(--c-gold-3); line-height: 1;
+}
+.about-badge-l { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--c-silver-2); margin-top: 4px; }
+.about-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 2.2rem; }
+.pillar { display: flex; gap: 13px; align-items: flex-start; }
+.pillar-icon {
+  width: 40px; height: 40px; flex-shrink: 0;
+  background: var(--c-gold-mist);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--c-gold); font-size: 1.1rem;
+  transition: background var(--t), transform var(--t);
+}
+.pillar:hover .pillar-icon { background: var(--c-gold-pale); transform: scale(1.05); }
+.pillar-name { font-size: 13.5px; font-weight: 600; color: var(--c-navy); }
+.pillar-desc { font-size: 12.5px; color: var(--c-muted); line-height: 1.6; margin-top: 2px; }
+
+/* ══ SERVICES ══ */
+#services { background: var(--c-white); }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: rgba(13,30,53,.07); margin-top: 3.5rem; }
+.svc {
+  background: var(--c-white); padding: 2.4rem 2.2rem;
+  position: relative; overflow: hidden;
+  transition: background var(--t-slow), transform .3s var(--ease), box-shadow .3s var(--ease);
+  transform-style: preserve-3d;
+}
+/* gold sweep line */
+.svc::before {
+  content: ''; position: absolute; left: 0; bottom: 0; right: 100%; height: 2px;
+  background: linear-gradient(90deg, var(--c-gold), var(--c-gold-3));
+  transition: right .5s var(--ease);
+}
+/* top-right glow */
+.svc::after {
+  content: ''; position: absolute; top: -50px; right: -50px;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle, rgba(191,152,64,.18) 0%, transparent 70%);
+  opacity: 0; transition: opacity .4s;
+}
+.svc:hover { background: var(--c-navy-2); box-shadow: var(--shadow-lg); }
+.svc:hover::before { right: 0; }
+.svc:hover::after { opacity: 1; }
+.svc:hover .svc-num  { color: rgba(191,152,64,.1); }
+.svc:hover .svc-icon { background: rgba(191,152,64,.12); color: var(--c-gold-3); }
+.svc:hover .svc-title { color: var(--c-white); }
+.svc:hover .svc-desc  { color: var(--c-silver-2); }
+.svc:hover .svc-li    { color: rgba(200,212,230,.7); }
+.svc-num {
+  font-family: var(--f-display); font-size: 5.5rem; font-weight: 700;
+  line-height: 1; color: rgba(13,30,53,.05); margin-bottom: -1.6rem;
+  transition: color .4s; user-select: none;
+}
+.svc-icon {
+  width: 50px; height: 50px; background: var(--c-gold-mist);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.35rem; color: var(--c-gold); margin-bottom: 1.2rem;
+  transition: background var(--t), color var(--t);
+}
+.svc-title { font-family: var(--f-display); font-size: 1.35rem; font-weight: 600; color: var(--c-navy); margin-bottom: .7rem; transition: color .3s; line-height: 1.2; }
+.svc-desc  { font-size: 13px; color: var(--c-muted); line-height: 1.75; margin-bottom: 1.2rem; transition: color .3s; }
+.svc-list  { display: flex; flex-direction: column; gap: 7px; }
+.svc-li {
+  font-size: 12.5px; color: var(--c-muted); display: flex; align-items: center; gap: 9px;
+  transition: color .3s;
+}
+.svc-li::before { content: ''; display: block; width: 14px; height: 1px; background: var(--c-gold); flex-shrink: 0; }
+
+/* ══ PROJECTS ══ */
+#projects { background: var(--c-navy); }
+.projects-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.8rem; flex-wrap: wrap; gap: 1.5rem; }
+.gallery {
+  display: grid;
+  grid-template-columns: 5fr 3fr 4fr;
+  grid-template-rows: 280px 280px;
+  gap: 6px;
+}
+.gal-item { position: relative; overflow: hidden; }
+.gal-item:nth-child(1) { grid-row: 1/3; }
+.gal-item:nth-child(4) { grid-column: 2/4; }
+.gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .75s var(--ease); }
+.gal-item:hover img { transform: scale(1.07); }
+.gal-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,17,31,.88) 0%, transparent 55%);
+  opacity: 0; transition: opacity .4s;
+  display: flex; align-items: flex-end; padding: 1.4rem 1.6rem;
+}
+.gal-item:hover .gal-overlay { opacity: 1; }
+.gal-cat { font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--c-gold-3); margin-bottom: 3px; }
+.gal-title { font-family: var(--f-display); font-size: 1.05rem; font-weight: 600; color: var(--c-white); }
+/* gold border flash */
+.gal-item::after {
+  content: ''; position: absolute; inset: 0;
+  border: 2px solid var(--c-gold); opacity: 0;
+  transition: opacity .4s; pointer-events: none;
+}
+.gal-item:hover::after { opacity: .55; }
+
+/* ══ WHY CHOOSE ══ */
+#why { background: var(--c-off); }
+.why-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 5rem; align-items: center; }
+.why-media { position: relative; }
+.why-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+.why-badge {
+  position: absolute; bottom: 2.5rem; right: -2rem;
+  background: linear-gradient(135deg, var(--c-gold), var(--c-gold-2));
+  padding: 1.8rem 2.2rem; box-shadow: var(--shadow-gold);
+}
+.why-badge-n { font-family: var(--f-display); font-size: 3.2rem; font-weight: 700; color: var(--c-navy); line-height: 1; }
+.why-badge-l { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(8,17,31,.65); margin-top: 5px; }
+.why-list { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+.why-card {
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  padding: 1.4rem 1.5rem;
+  background: var(--c-white); border-left: 3px solid transparent;
+  transition: border-color .3s, transform .3s, box-shadow .3s;
+}
+.why-card:hover { border-left-color: var(--c-gold); transform: translateX(5px); box-shadow: var(--shadow-sm); }
+.why-icon {
+  width: 46px; height: 46px; flex-shrink: 0;
+  background: var(--c-gold-mist);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  transition: background var(--t);
+}
+.why-card:hover .why-icon { background: var(--c-gold-pale); }
+.why-title { font-size: 14.5px; font-weight: 600; color: var(--c-navy); }
+.why-desc  { font-size: 13px; color: var(--c-muted); line-height: 1.65; margin-top: 3px; }
+
+/* ══ TESTIMONIALS ══ */
+#testimonials { background: var(--c-navy-2); }
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+.testi-card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(191,152,64,.14);
+  padding: 2.2rem; position: relative;
+  transition: transform .35s var(--ease), box-shadow .35s, background .35s, border-color .35s;
+}
+.testi-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  background: rgba(255,255,255,.07);
+  border-color: rgba(191,152,64,.38);
+}
+/* accent stripe */
+.testi-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 100%; height: 2px;
+  background: linear-gradient(90deg, var(--c-gold), var(--c-gold-3));
+  transition: right .5s var(--ease);
+}
+.testi-card:hover::before { right: 0; }
+.testi-q {
+  font-family: var(--f-display); font-size: 4rem; font-weight: 300; font-style: italic;
+  color: var(--c-gold); line-height: .7; margin-bottom: .4rem; opacity: .55;
+}
+.testi-stars { display: flex; gap: 3px; color: var(--c-gold); font-size: 13px; margin-bottom: 1.1rem; }
+.testi-text {
+  font-family: var(--f-display); font-style: italic;
+  font-size: 1.02rem; color: var(--c-silver-2); line-height: 1.85; margin-bottom: 1.6rem;
+}
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-av {
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  background: var(--c-navy-3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--f-display); font-size: 1.1rem; font-weight: 600; color: var(--c-gold);
+  border: 1.5px solid rgba(191,152,64,.28);
+}
+.testi-name  { font-size: 13.5px; font-weight: 600; color: var(--c-white); }
+.testi-title { font-size: 11.5px; color: var(--c-silver); margin-top: 2px; }
+
+/* ══ CTA BAND ══ */
+#cta-band {
+  background: var(--c-navy);
+  padding: 70px 0;
+  position: relative; overflow: hidden;
+}
+#cta-band::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 0% 50%, rgba(191,152,64,.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 100% 50%, rgba(191,152,64,.05) 0%, transparent 70%);
+}
+.cta-band-inner {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 2rem; flex-wrap: wrap;
+}
+.cta-band-text .h2 { font-size: clamp(1.6rem, 2.5vw, 2.3rem); }
+.cta-band-text .lead { max-width: 480px; }
+.cta-band-btns { display: flex; gap: 14px; flex-wrap: wrap; flex-shrink: 0; }
+
+/* ══ CONTACT ══ */
+#contact { background: var(--c-white); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.55fr; gap: 4rem; }
+.contact-panel {
+  background: var(--c-navy);
+  padding: 2.8rem;
+  display: flex; flex-direction: column; gap: 2rem;
+}
+.contact-panel-head .h2 { font-size: 1.8rem; }
+.c-item { display: flex; gap: 1.1rem; align-items: flex-start; }
+.c-icon {
+  width: 46px; height: 46px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(191,152,64,.1); font-size: 1.2rem;
+  border: 1px solid rgba(191,152,64,.2);
+  transition: background var(--t);
+}
+.c-item:hover .c-icon { background: rgba(191,152,64,.2); }
+.c-label { font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--c-gold-2); margin-bottom: 3px; }
+.c-val { font-size: 14.5px; color: var(--c-silver-3); font-weight: 400; }
+.c-val a { color: var(--c-silver-3); transition: color .2s; }
+.c-val a:hover { color: var(--c-gold-3); }
+.c-divider { height: 1px; background: rgba(191,152,64,.12); }
+.c-hours { font-size: 13px; color: var(--c-silver); line-height: 1.8; }
+/* Form panel */
+.form-panel { padding: 2.8rem 0; }
+.form-panel .tag { margin-bottom: 1.2rem; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.form-full { grid-column: 1/-1; }
+.fgroup { display: flex; flex-direction: column; gap: 7px; }
+.flabel { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--c-muted); }
+.finput, .fselect, .ftextarea {
+  padding: 13px 16px; font-family: var(--f-body); font-size: 14px;
+  color: var(--c-text); background: var(--c-off);
+  border: 1.5px solid var(--c-silver-3); outline: none;
+  transition: border-color .25s, box-shadow .25s, background .25s;
+  width: 100%; resize: none;
+}
+.finput:focus, .fselect:focus, .ftextarea:focus {
+  border-color: var(--c-gold);
+  background: var(--c-white);
+  box-shadow: 0 0 0 3px rgba(191,152,64,.1);
+}
+.finput::placeholder, .ftextarea::placeholder { color: var(--c-silver); }
+.fselect { appearance: none; cursor: none; }
+.form-submit { margin-top: .5rem; }
+.form-note { font-size: 11.5px; color: var(--c-muted); margin-top: .6rem; text-align: center; }
+
+/* success state */
+#form-success {
+  display: none; background: var(--c-navy);
+  padding: 3rem; text-align: center;
+}
+#form-success .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+#form-success .h2  { font-size: 1.8rem; }
+#form-success .lead { color: var(--c-silver-2); margin-inline: auto; max-width: 360px; }
+
+/* ══ FOOTER ══ */
+footer {
+  background: var(--c-navy);
+  border-top: 1px solid rgba(191,152,64,.12);
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1.4fr;
+  gap: 3rem;
+  padding: 5rem var(--pad-x) 3.5rem;
+  max-width: var(--max-w); margin: 0 auto;
+  border-bottom: 1px solid rgba(191,152,64,.1);
+}
+.footer-brand-n { font-family: var(--f-display); font-size: 1.65rem; font-weight: 700; color: var(--c-white); margin-bottom: 3px; }
+.footer-brand-t { font-size: 9px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--c-gold-2); margin-bottom: 1.1rem; }
+.footer-about   { font-size: 13px; color: var(--c-silver); line-height: 1.85; max-width: 290px; }
+.footer-socials { display: flex; gap: 10px; margin-top: 1.5rem; }
+.s-icon {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(191,152,64,.18);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--c-silver-2); font-size: .95rem;
+  transition: background var(--t), color var(--t), border-color var(--t), transform .3s;
+  cursor: none;
+}
+.s-icon:hover { background: var(--c-gold); color: var(--c-navy); border-color: var(--c-gold); transform: translateY(-3px); }
+.footer-col-h { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--c-gold-2); margin-bottom: 1.4rem; }
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a {
+  font-size: 13.5px; color: var(--c-silver);
+  transition: color .25s, padding-left .25s;
+  display: flex; align-items: center; gap: 8px;
+}
+.footer-links a::before { content: ''; display: block; width: 12px; height: 1px; background: var(--c-gold); flex-shrink: 0; transition: width .25s; }
+.footer-links a:hover { color: var(--c-white); padding-left: 3px; }
+.footer-links a:hover::before { width: 18px; }
+.footer-c-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 13px; }
+.footer-c-icon { color: var(--c-gold); font-size: .95rem; flex-shrink: 0; margin-top: 2px; }
+.footer-c-text { font-size: 13px; color: var(--c-silver); line-height: 1.65; }
+.footer-c-text a { color: var(--c-silver); transition: color .2s; }
+.footer-c-text a:hover { color: var(--c-gold-3); }
+.footer-bottom {
+  max-width: var(--max-w); margin: 0 auto;
+  padding: 1.6rem var(--pad-x);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: .8rem;
+}
+.footer-copy { font-size: 12px; color: var(--c-muted); }
+.footer-copy strong { color: var(--c-gold-2); font-weight: 600; }
+.footer-legal a { font-size: 12px; color: var(--c-muted); margin-left: 1.4rem; transition: color .2s; }
+.footer-legal a:hover { color: var(--c-silver-2); }
+
+/* ══ WHATSAPP ══ */
+.wa-btn {
+  position: fixed; bottom: 28px; right: 28px; z-index: 999;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 24px rgba(37,211,102,.4);
+  transition: transform .3s var(--ease), box-shadow .3s;
+  cursor: none;
+  animation: waBounce 1s 2.5s ease both;
+}
+.wa-btn svg { width: 28px; height: 28px; fill: white; position: relative; z-index: 1; }
+.wa-btn::before {
+  content: ''; position: absolute; inset: -5px; border-radius: 50%;
+  border: 2px solid rgba(37,211,102,.45);
+  animation: waRing 2.2s ease infinite;
+}
+@keyframes waRing { 0%{transform:scale(1);opacity:.8} 100%{transform:scale(1.65);opacity:0} }
+@keyframes waBounce { 0%{transform:scale(0);opacity:0} 70%{transform:scale(1.12)} 100%{transform:scale(1);opacity:1} }
+.wa-btn:hover { transform: scale(1.1); box-shadow: 0 10px 36px rgba(37,211,102,.55); }
+.wa-tip {
+  position: absolute; right: 66px; top: 50%; transform: translateY(-50%);
+  background: var(--c-navy); color: var(--c-white);
+  font-size: 12px; font-weight: 500; padding: 7px 14px;
+  white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity .2s;
+  box-shadow: var(--shadow-md);
+}
+.wa-btn:hover .wa-tip { opacity: 1; }
+
+/* ══ RESPONSIVE ══ */
+@media (max-width: 1100px) {
+  #hero { grid-template-columns: 1fr; min-height: 100vh; }
+  .hero-left { clip-path: none; padding: 140px var(--pad-x) 80px; min-height: 100vh; }
+  .hero-right { display: none; }
+  .about-grid, .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .testi-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gal-item { grid-row: auto !important; grid-column: auto !important; height: 240px; }
+  .about-accent-img { display: none; }
+  .why-badge { right: 0; }
+  .cta-band-inner { flex-direction: column; text-align: center; }
+  .cta-band-text .lead { margin-inline: auto; }
+}
+@media (max-width: 720px) {
+  :root { --pad-section: 55px; }
+  #nav { top: 37px; }
+  #nav.stuck { top: 0; }
+  .nav-links { display: none; flex-direction: column; position: fixed; top: 113px; left: 0; right: 0; background: rgba(8,17,31,.97); padding: 1.8rem; gap: 1.4rem; border-top: 1px solid rgba(191,152,64,.15); }
+  .nav-links.open { display: flex; }
+  .hamburger { display: flex; }
+  .services-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .about-badge { left: 0; }
+  .gallery { grid-template-columns: 1fr; }
+  .gal-item { height: 220px; }
+  .hero-btns { flex-direction: column; }
+  .hero-btns .btn { justify-content: center; }
+  .hero-stats { gap: 1.2rem; flex-wrap: wrap; }
+  .hero-stat:not(:last-child) { border-right: none; margin-right: 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="c-dot"></div>
+<div id="c-ring"></div>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="a-bar">
+  <p><strong>🎉 Free site inspection</strong> for all new clients this month &mdash; <a class="a-link" href="#contact">Book yours now →</a></p>
+</div>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-brand">
+      <span class="nav-brand-name">Jurine Enterprise</span>
+      <span class="nav-brand-sub">Plumbing · Water · Interior Décor</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#testimonials">Clients</a></li>
+      <li class="nav-cta"><a href="#contact" class="btn btn-gold">Get a Quote</a></li>
+    </ul>
+    <button class="hamburger" id="burger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-dot"></div>
+      <span>Nigeria's Premium Plumbing &amp; Décor Specialists</span>
+    </div>
+    <h1 class="hero-h1">
+      Your One-Stop<br>
+      Solution for<br>
+      <em>Plumbing, Water<br>&amp; Interior Décor</em>
+    </h1>
+    <p class="hero-sub">Supplying quality plumbing materials, premium kitchen accessories, water treatment systems, bathroom &amp; kitchen décor, and solar water heater installations across Nigeria.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-gold">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        Request a Quote
+      </a>
+      <a href="tel:+2348137541276" class="btn btn-ghost">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.31h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.07-1.07a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg>
+        Call Us Now
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-n"><span class="cu" data-t="500">0</span>+</div>
+        <div class="hero-stat-l">Projects Done</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-n"><span class="cu" data-t="10">0</span>+</div>
+        <div class="hero-stat-l">Years Active</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-n"><span class="cu" data-t="98">0</span>%</div>
+        <div class="hero-stat-l">Satisfaction</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-n"><span class="cu" data-t="6">0</span></div>
+        <div class="hero-stat-l">Specialties</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1400&q=85" alt="Luxury kitchen interior">
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Plumbing Materials Supply</span>
+    <span class="marquee-item">Kitchen Accessories</span>
+    <span class="marquee-item">Bathroom Interior Décor</span>
+    <span class="marquee-item">Kitchen Interior Décor</span>
+    <span class="marquee-item">Water Treatment Solutions</span>
+    <span class="marquee-item">Solar Water Heater Installation</span>
+    <span class="marquee-item">Professional Installations</span>
+    <span class="marquee-item">Premium Quality Products</span>
+    <span class="marquee-item">Plumbing Materials Supply</span>
+    <span class="marquee-item">Kitchen Accessories</span>
+    <span class="marquee-item">Bathroom Interior Décor</span>
+    <span class="marquee-item">Kitchen Interior Décor</span>
+    <span class="marquee-item">Water Treatment Solutions</span>
+    <span class="marquee-item">Solar Water Heater Installation</span>
+    <span class="marquee-item">Professional Installations</span>
+    <span class="marquee-item">Premium Quality Products</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="sec">
+  <div class="wrap">
+    <div class="about-grid">
+
+      <div class="about-media r">
+        <img class="about-main-img" src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?w=800&q=80" alt="Premium bathroom">
+        <img class="about-accent-img" src="https://images.unsplash.com/photo-1556909172-6b7dc4c55ee0?w=500&q=80" alt="Kitchen faucet">
+        <div class="about-badge">
+          <div class="about-badge-n">10+</div>
+          <div class="about-badge-l">Years of Excellence</div>
+        </div>
+      </div>
+
+      <div class="r rd2">
+        <span class="tag">Who We Are</span>
+        <h2 class="h2">A Trusted Name in Quality Plumbing &amp; Interior Excellence</h2>
+        <div class="rule"></div>
+        <p class="lead">Jurine Enterprise is a reliable provider of high-quality plumbing products, professional installation services, and premium interior décor solutions — serving homeowners, developers, architects, contractors, hotels, and commercial clients across Nigeria.</p>
+        <p style="font-size:.875rem;color:var(--c-muted);line-height:1.85;margin-top:1rem;">From sourcing superior plumbing materials to executing complete bathroom and kitchen transformations, we bring expertise, integrity, and innovation to every project we undertake.</p>
+        <div class="about-pillars">
+          <div class="pillar">
+            <div class="pillar-icon">✦</div>
+            <div>
+              <div class="pillar-name">Quality Products</div>
+              <div class="pillar-desc">Premium-grade materials from certified manufacturers</div>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">⚙</div>
+            <div>
+              <div class="pillar-name">Professional Service</div>
+              <div class="pillar-desc">Expert teams with deep field experience</div>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">☀</div>
+            <div>
+              <div class="pillar-name">Innovative Solutions</div>
+              <div class="pillar-desc">Solar &amp; water-efficient technologies</div>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">★</div>
+            <div>
+              <div class="pillar-name">Client Satisfaction</div>
+              <div class="pillar-desc">Exceeding expectations every time</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:2.5rem">
+          <a href="#contact" class="btn btn-gold">Discuss Your Project</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="center-block r" style="padding-top:var(--pad-section)">
+      <span class="tag">What We Do</span>
+      <h2 class="h2">Comprehensive Solutions<br>for Every Need</h2>
+      <div class="rule center"></div>
+      <p class="lead">From plumbing supply to complete interior transformations — excellence across six specialized service areas.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="svc r rd1">
+        <div class="svc-num">01</div>
+        <div class="svc-icon">🔧</div>
+        <h3 class="svc-title">Plumbing Materials Supply</h3>
+        <p class="svc-desc">Premium plumbing products for residential and commercial projects, built for durability.</p>
+        <ul class="svc-list">
+          <li class="svc-li">Pipes and fittings</li>
+          <li class="svc-li">Water closets &amp; wash basins</li>
+          <li class="svc-li">Faucets and mixers</li>
+          <li class="svc-li">Plumbing accessories</li>
+        </ul>
+      </div>
+
+      <div class="svc r rd2">
+        <div class="svc-num">02</div>
+        <div class="svc-icon">🍽</div>
+        <h3 class="svc-title">Kitchen Accessories</h3>
+        <p class="svc-desc">Modern kitchen fittings and accessories that elevate every culinary space.</p>
+        <ul class="svc-list">
+          <li class="svc-li">Kitchen sinks</li>
+          <li class="svc-li">Kitchen faucets</li>
+          <li class="svc-li">Storage solutions</li>
+          <li class="svc-li">Modern kitchen fittings</li>
+        </ul>
+      </div>
+
+      <div class="svc r rd3">
+        <div class="svc-num">03</div>
+        <div class="svc-icon">🛁</div>
+        <h3 class="svc-title">Bathroom Interior Décor</h3>
+        <p class="svc-desc">Transform your bathroom into a luxurious sanctuary with expert design and installation.</p>
+        <ul class="svc-list">
+          <li class="svc-li">Luxury bathroom remodeling</li>
+          <li class="svc-li">Shower cubicles</li>
+          <li class="svc-li">Vanity installations</li>
+          <li class="svc-li">Contemporary designs</li>
+        </ul>
+      </div>
+
+      <div class="svc r rd1">
+        <div class="svc-num">04</div>
+        <div class="svc-icon">🍳</div>
+        <h3 class="svc-title">Kitchen Interior Décor</h3>
+        <p class="svc-desc">Modern kitchen design and installation that blends form, function, and lasting beauty.</p>
+        <ul class="svc-list">
+          <li class="svc-li">Modern kitchen design</li>
+          <li class="svc-li">Cabinet installations</li>
+          <li class="svc-li">Countertop solutions</li>
+          <li class="svc-li">Full kitchen upgrades</li>
+        </ul>
+      </div>
+
+      <div class="svc r rd2">
+        <div class="svc-num">05</div>
+        <div class="svc-icon">💧</div>
+        <h3 class="svc-title">Water Treatment Solutions</h3>
+        <p class="svc-desc">Advanced purification and treatment systems delivering clean, safe water at every scale.</p>
+        <ul class="svc-list">
+          <li class="svc-li">Water purification systems</li>
+          <li class="svc-li">Borehole water treatment</li>
+          <li class="svc-li">Filtration systems</li>
+          <li class="svc-li">Commercial systems</li>
+        </ul>
+      </div>
+
+      <div class="svc r rd3">
+        <div class="svc-num">06</div>
+        <div class="svc-icon">☀</div>
+        <h3 class="svc-title">Solar Water Heater Installation</h3>
+        <p class="svc-desc">Energy-efficient solar hot water for homes and businesses, cutting energy costs significantly.</p>
+        <ul class="svc-list">
+          <li class="svc-li">Residential solar heaters</li>
+          <li class="svc-li">Commercial solar heaters</li>
+          <li class="svc-li">Energy-efficient solutions</li>
+          <li class="svc-li">Installation &amp; maintenance</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="sec">
+  <div class="wrap">
+    <div class="projects-head">
+      <div class="r">
+        <span class="tag" style="color:var(--c-gold-3)">Featured Work</span>
+        <h2 class="h2 light">Our Projects<br>Speak for Themselves</h2>
+        <div class="rule"></div>
+      </div>
+      <a href="#contact" class="btn btn-ghost r rd2">View All Projects</a>
+    </div>
+    <div class="gallery r">
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=900&q=80" alt="Luxury kitchen">
+        <div class="gal-overlay"><div><div class="gal-cat">Kitchen Design</div><div class="gal-title">Luxury Open Kitchen, Lagos</div></div></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&q=80" alt="Modern bathroom">
+        <div class="gal-overlay"><div><div class="gal-cat">Bathroom Décor</div><div class="gal-title">Master Bath Transformation</div></div></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=700&q=80" alt="Solar heater">
+        <div class="gal-overlay"><div><div class="gal-cat">Solar Installation</div><div class="gal-title">Commercial Solar System</div></div></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=700&q=80" alt="Water treatment">
+        <div class="gal-overlay"><div><div class="gal-cat">Water Treatment</div><div class="gal-title">Industrial Filtration Plant</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why" class="sec">
+  <div class="wrap">
+    <div class="why-grid">
+      <div class="why-media r">
+        <img class="why-img" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800&q=80" alt="Jurine team at work">
+        <div class="why-badge">
+          <div class="why-badge-n">500+</div>
+          <div class="why-badge-l">Clients Satisfied</div>
+        </div>
+      </div>
+      <div class="r rd2">
+        <span class="tag">Why Choose Us</span>
+        <h2 class="h2">The Jurine Difference</h2>
+        <div class="rule"></div>
+        <p class="lead">We combine premium products with expert craftsmanship to deliver results that exceed expectations — every single time.</p>
+        <div class="why-list">
+          <div class="why-card">
+            <div class="why-icon">🏆</div>
+            <div><div class="why-title">Premium Quality Products</div><div class="why-desc">We source only the finest materials from certified manufacturers, ensuring lasting performance and beauty.</div></div>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">👷</div>
+            <div><div class="why-title">Skilled Professionals</div><div class="why-desc">Certified technicians and designers bringing precision and expertise to every installation.</div></div>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">⚡</div>
+            <div><div class="why-title">Reliable Service Delivery</div><div class="why-desc">On-time completion, transparent communication, and post-project support you can count on.</div></div>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">💰</div>
+            <div><div class="why-title">Competitive Pricing</div><div class="why-desc">Premium quality at honest, transparent prices — flexible solutions for every budget.</div></div>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🌱</div>
+            <div><div class="why-title">Innovative &amp; Durable Solutions</div><div class="why-desc">From solar water systems to advanced filtration — cutting-edge technology for your space.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="sec">
+  <div class="wrap">
+    <div class="center-block r">
+      <span class="tag">Client Testimonials</span>
+      <h2 class="h2 light">What Our Clients Say</h2>
+      <div class="rule center"></div>
+      <p class="lead light">Real feedback from clients who trusted Jurine Enterprise with their projects.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card r rd1">
+        <div class="testi-q">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Jurine Enterprise transformed our hotel bathrooms completely. The quality of materials and professionalism of their team was outstanding. Every guest compliments the new look.</p>
+        <div class="testi-author">
+          <div class="testi-av">AM</div>
+          <div><div class="testi-name">Amara Mensah</div><div class="testi-title">Hotel Manager, Lagos</div></div>
+        </div>
+      </div>
+      <div class="testi-card r rd2">
+        <div class="testi-q">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">From the solar water heater to our kitchen renovation, Jurine handled everything seamlessly. Our energy bills dropped 40% and the kitchen looks absolutely stunning.</p>
+        <div class="testi-author">
+          <div class="testi-av">KO</div>
+          <div><div class="testi-name">Kunle Olamide</div><div class="testi-title">Property Developer, Abuja</div></div>
+        </div>
+      </div>
+      <div class="testi-card r rd3">
+        <div class="testi-q">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Their water treatment solution completely solved our borehole issues. Clean, safe water for our entire estate. Professional, punctual, and thorough — highly recommended.</p>
+        <div class="testi-author">
+          <div class="testi-av">FA</div>
+          <div><div class="testi-name">Fatimah Abubakar</div><div class="testi-title">Estate Developer, Port Harcourt</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section id="cta-band">
+  <div class="wrap">
+    <div class="cta-band-inner r">
+      <div class="cta-band-text">
+        <span class="tag">Ready to Start?</span>
+        <h2 class="h2 light">Let's Transform<br>Your Space Today</h2>
+        <p class="lead light">Get a free consultation and detailed quote. We respond within 24 hours.</p>
+      </div>
+      <div class="cta-band-btns">
+        <a href="#contact" class="btn btn-gold">Request Free Quote</a>
+        <a href="https://wa.me/2348137541276" target="_blank" class="btn btn-ghost">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec">
+  <div class="wrap">
+    <div class="center-block r" style="margin-bottom:3.5rem">
+      <span class="tag">Get In Touch</span>
+      <h2 class="h2">Let's Start Your Project</h2>
+      <div class="rule center"></div>
+      <p class="lead">Ready to transform your space? Reach out for a free consultation and quote.</p>
+    </div>
+    <div class="contact-grid">
+
+      <!-- Info panel -->
+      <div class="contact-panel r">
+        <div class="contact-panel-head">
+          <span class="tag" style="margin-bottom:.8rem">Contact Details</span>
+          <h3 class="h2 light" style="font-size:1.5rem">We're Here<br>to Help</h3>
+        </div>
+
+        <div class="c-item">
+          <div class="c-icon">📞</div>
+          <div>
+            <div class="c-label">Phone</div>
+            <div class="c-val"><a href="tel:+2348137541276">+234 813 754 1276</a></div>
+          </div>
+        </div>
+
+        <div class="c-divider"></div>
+
+        <div class="c-item">
+          <div class="c-icon" style="background:rgba(37,211,102,.12);border-color:rgba(37,211,102,.25)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          </div>
+          <div>
+            <div class="c-label">WhatsApp</div>
+            <div class="c-val"><a href="https://wa.me/2348137541276" target="_blank">+234 813 754 1276</a></div>
+          </div>
+        </div>
+
+        <div class="c-divider"></div>
+
+        <div class="c-item">
+          <div class="c-icon">✉</div>
+          <div>
+            <div class="c-label">Email</div>
+            <div class="c-val"><a href="mailto:info@jurineenterprise.com">info@jurineenterprise.com</a></div>
+          </div>
+        </div>
+
+        <div class="c-divider"></div>
+
+        <div class="c-item">
+          <div class="c-icon">📍</div>
+          <div>
+            <div class="c-label">Location</div>
+            <div class="c-val">Victoria Island, Lagos, Nigeria</div>
+          </div>
+        </div>
+
+        <div class="c-divider"></div>
+
+        <div class="c-hours">
+          <div style="font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--c-gold-2);margin-bottom:.5rem">Business Hours</div>
+          Monday – Saturday: 8:00 AM – 6:00 PM<br>
+          Sunday: By appointment only
+        </div>
+
+        <a href="https://wa.me/2348137541276" target="_blank" class="btn btn-gold" style="justify-content:center;margin-top:.5rem">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+
+      <!-- Form -->
+      <div class="form-panel r rd2">
+        <span class="tag">Request a Free Quote</span>
+        <form id="quoteForm" onsubmit="submitForm(event)">
+          <div class="form-grid" style="margin-top:1.5rem">
+            <div class="fgroup">
+              <label class="flabel">Full Name *</label>
+              <input type="text" class="finput" placeholder="Your full name" required>
+            </div>
+            <div class="fgroup">
+              <label class="flabel">Phone Number *</label>
+              <input type="tel" class="finput" placeholder="+234 813 754 1276" required>
+            </div>
+            <div class="fgroup">
+              <label class="flabel">Email Address</label>
+              <input type="email" class="finput" placeholder="your@email.com">
+            </div>
+            <div class="fgroup">
+              <label class="flabel">Client Type</label>
+              <select class="fselect finput">
+                <option value="">Select type…</option>
+                <option>Homeowner</option>
+                <option>Property Developer</option>
+                <option>Architect / Designer</option>
+                <option>Contractor</option>
+                <option>Hotel / Hospitality</option>
+                <option>Office / Commercial</option>
+              </select>
+            </div>
+            <div class="fgroup form-full">
+              <label class="flabel">Service Required</label>
+              <select class="fselect finput">
+                <option value="">Select a service…</option>
+                <option>Plumbing Materials Supply</option>
+                <option>Kitchen Accessories</option>
+                <option>Bathroom Interior Décor</option>
+                <option>Kitchen Interior Décor</option>
+                <option>Water Treatment Solutions</option>
+                <option>Solar Water Heater Installation</option>
+                <option>Multiple Services</option>
+              </select>
+            </div>
+            <div class="fgroup form-full">
+              <label class="flabel">Project Description</label>
+              <textarea class="ftextarea" rows="5" placeholder="Tell us about your project — requirements, timeline, budget, and specific needs…"></textarea>
+            </div>
+            <div class="form-submit form-full">
+              <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;padding:15px 24px;font-size:13px">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Submit Quote Request
+              </button>
+              <p class="form-note">We respond within 24 hours. Your details remain strictly confidential.</p>
+            </div>
+          </div>
+        </form>
+        <div id="form-success">
+          <div class="icon">✅</div>
+          <h3 class="h2 light" style="font-size:1.8rem">Thank You!</h3>
+          <p class="lead light" style="margin-top:.5rem">Your quote request has been received. Our team will be in touch within 24 hours.</p>
+          <a href="https://wa.me/2348137541276" target="_blank" class="btn btn-gold" style="margin-top:1.5rem;display:inline-flex">Chat on WhatsApp Now</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-n">Jurine Enterprise</div>
+      <div class="footer-brand-t">Quality Plumbing · Water · Interior Finishing</div>
+      <p class="footer-about">Your trusted partner for premium plumbing materials, water treatment solutions, solar water heaters, and exceptional interior décor services across Nigeria.</p>
+      <div class="footer-socials">
+        <div class="s-icon" title="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
+        <div class="s-icon" title="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+        <div class="s-icon" title="X / Twitter"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+        <div class="s-icon" title="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+        <div class="s-icon" title="YouTube"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="var(--c-navy)"/></svg></div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-h">Our Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Plumbing Materials</a></li>
+        <li><a href="#services">Kitchen Accessories</a></li>
+        <li><a href="#services">Bathroom Décor</a></li>
+        <li><a href="#services">Kitchen Décor</a></li>
+        <li><a href="#services">Water Treatment</a></li>
+        <li><a href="#services">Solar Heaters</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-h">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#projects">Project Gallery</a></li>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#contact">Request a Quote</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-h">Contact</div>
+      <div class="footer-c-item"><div class="footer-c-icon">📍</div><div class="footer-c-text">Victoria Island, Lagos, Nigeria</div></div>
+      <div class="footer-c-item"><div class="footer-c-icon">📞</div><div class="footer-c-text"><a href="tel:+2348137541276">+234 813 754 1276</a></div></div>
+      <div class="footer-c-item"><div class="footer-c-icon">✉</div><div class="footer-c-text"><a href="mailto:info@jurineenterprise.com">info@jurineenterprise.com</a></div></div>
+      <div class="footer-c-item"><div class="footer-c-icon">🕐</div><div class="footer-c-text">Mon–Sat: 8:00 AM – 6:00 PM</div></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 <strong>Jurine Enterprise</strong>. All Rights Reserved.</div>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-btn" href="https://wa.me/2348137541276" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+  <div class="wa-tip">Chat on WhatsApp</div>
+</a>
+
+<script>
+/* ── CURSOR ── */
+const cd = document.getElementById('c-dot'), cr = document.getElementById('c-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e=>{mx=e.clientX;my=e.clientY;});
+(function loop(){
+  cd.style.cssText=`left:${mx}px;top:${my}px`;
+  rx+=(mx-rx)*.11; ry+=(my-ry)*.11;
+  cr.style.cssText=`left:${rx}px;top:${ry}px`;
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,button,.svc,.gal-item,.why-card,.testi-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cr.classList.add('big'));
+  el.addEventListener('mouseleave',()=>cr.classList.remove('big'));
+});
+
+/* ── NAVBAR ── */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>50),{passive:true});
+
+/* ── HAMBURGER ── */
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}
+document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+
+/* ── REVEAL ── */
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');});
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r').forEach(el=>ro.observe(el));
+
+/* ── COUNT UP ── */
+function countUp(el){
+  const t=+el.dataset.t, dur=1600, s=performance.now();
+  const tick=n=>{
+    const p=Math.min((n-s)/dur,1);
+    const e=p<.5?2*p*p:-1+(4-2*p)*p;
+    el.textContent=Math.round(e*t);
+    if(p<1)requestAnimationFrame(tick); else el.textContent=t;
+  };
+  requestAnimationFrame(tick);
+}
+const co=new IntersectionObserver(e=>{e.forEach(v=>{if(v.isIntersecting){countUp(v.target);co.unobserve(v.target);}});},{threshold:.6});
+document.querySelectorAll('.cu').forEach(el=>co.observe(el));
+
+/* ── HERO PARTICLES ── */
+const cvs=document.getElementById('hero-canvas');
+const ctx=cvs.getContext('2d');
+let W,H;
+function resize(){W=cvs.width=window.innerWidth;H=cvs.height=window.innerHeight;}
+resize(); window.addEventListener('resize',resize,{passive:true});
+const pts=Array.from({length:110},()=>({
+  x:Math.random()*2000, y:Math.random()*1200,
+  vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35,
+  r:Math.random()*1.4+.3,
+  a:Math.random()*.45+.08,
+  phase:Math.random()*Math.PI*2,
+  gold:Math.random()>.55
+}));
+(function frame(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy; p.phase+=.022;
+    if(p.x<0||p.x>W)p.vx*=-1;
+    if(p.y<0||p.y>H)p.vy*=-1;
+    const alpha=p.a*(0.55+0.45*Math.sin(p.phase));
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.gold?`rgba(191,152,64,${alpha})`:`rgba(180,195,215,${alpha})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(frame);
+})();
+
+/* ── SERVICE CARD TILT ── */
+document.querySelectorAll('.svc').forEach(c=>{
+  c.addEventListener('mousemove',e=>{
+    const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateZ(4px)`;
+  });
+  c.addEventListener('mouseleave',()=>c.style.transform='');
+});
+
+/* ── SMOOTH SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    const h=this.getAttribute('href');
+    if(h==='#')return;
+    const t=document.querySelector(h);
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+
+/* ── FORM ── */
+function submitForm(e){
+  e.preventDefault();
+  document.getElementById('quoteForm').style.display='none';
+  document.getElementById('form-success').style.display='block';
+}
+</script>
+</body>
+</html>
